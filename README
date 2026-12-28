@@ -1,0 +1,52 @@
+# Bot WakeUp (Telegram → Wake-on-LAN)
+
+Bot simples no Telegram para ligar o PC na rede local usando **Wake-on-LAN**.
+Projetado para rodar em um celular Android velho (Termux) e, futuramente, ser substituído por um ESP32.
+
+## Requisitos
+- PC conectado via cabo Ethernet com **Wake-on-LAN** ativado na BIOS (`Power On By PCI-E: Enabled`, `ErP Ready: Disabled`) e no sistema operacional.
+- Python 3.10+.
+- Bot criado no `@BotFather` e seu ID numérico do Telegram (`@userinfobot`).
+
+## Configuração
+1. Instale as dependências:
+   ```bash
+   pip install -r requirements.txt
+   ```
+2. Copie `.env.example` para `.env` e preencha seus dados:
+   ```env
+   ALLOWED_USER=seu_id_numerico
+   TOKEN=seu_token_do_botfather
+   MAC_ADDRESS=AA:BB:CC:DD:EE:FF
+   HOST=192.168.0.255
+   ```
+
+## Como rodar
+
+### No PC (teste)
+```bash
+python bot_telegram.py
+```
+
+### No Android (Termux)
+1. Instale o Termux pelo [F-Droid](https://f-droid.org/packages/com.termux/).
+2. Nas configurações do Android, coloque a bateria do Termux em **Sem restrições**.
+3. No Termux:
+   ```bash
+   pkg update && pkg upgrade -y
+   pkg install python git -y
+   git clone <url-do-seu-repo>
+   cd <nome-da-pasta>
+   pip install -r requirements.txt
+   ```
+4. Crie o arquivo `.env` com os mesmos valores acima.
+5. Rode em segundo plano mantendo o aparelho acordado:
+   ```bash
+   termux-wake-lock
+   python bot_telegram.py
+   ```
+
+## Comandos do Bot
+- `/ligar` — envia o Magic Packet para acordar o PC
+- `/start` — envia o Magic Packet para acordar o PC
+- `/help` — lista os comandos disponíveis
