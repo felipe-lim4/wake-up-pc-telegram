@@ -1,4 +1,5 @@
 python-telegram-bot>=20.0
-wakeonlan
-pydantic-settings
-pydantic
+# pydantic-settings
+# pydantic
+wakeonlan>=4.0.0
+python-dotenv
